@@ -15,8 +15,9 @@ jobs:
           channel: 'stable'
       - name: Initialize Flutter Project
         run: |
+          find . -maxdepth 3 -type f ! -name "*.yml" ! -name "*.yaml" ! -path "*/.*" -exec cp {} /tmp/my_main.dart \;
           flutter create . --project-name arabic_printer
-          cp "main.dart1. lib/lib" lib/main.dart || cp main.dart1*/lib lib/main.dart
+          cp /tmp/my_main.dart lib/main.dart
           flutter pub get
       - name: Build APK
         run: flutter build apk --release
@@ -25,4 +26,3 @@ jobs:
         with:
           name: Arabic-Printer-App
           path: build/app/outputs/flutter-apk/app-release.apk
-          

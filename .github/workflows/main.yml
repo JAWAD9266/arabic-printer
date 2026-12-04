@@ -23,6 +23,8 @@ jobs:
           flutter create . --project-name arabic_printer
           cp /tmp/my_pubspec.yaml pubspec.yaml
           cp /tmp/my_main.dart lib/main.dart
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 21/g' android/app/build.gradle*
+          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 21/g' android/app/build.gradle*
           flutter pub get
       - name: Build APK
         run: flutter build apk --release

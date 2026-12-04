@@ -1,0 +1,17 @@
+name: arabic_printer
+description: تطبيق الطباعة العربي المجاني
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  printing: ^5.13.1
+  pdf: ^3.11.1
+  file_picker: ^8.1.2
+
+flutter:
+  uses-material-design: true

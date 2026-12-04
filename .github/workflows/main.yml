@@ -13,10 +13,12 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
-      - name: Initialize Flutter Project
+      - name: Prepare App and Libraries
         run: |
           find . -maxdepth 3 -type f ! -name "*.yml" ! -name "*.yaml" ! -path "*/.*" -exec cp {} /tmp/my_main.dart \;
+          cp pubspec.yaml /tmp/my_pubspec.yaml
           flutter create . --project-name arabic_printer
+          cp /tmp/my_pubspec.yaml pubspec.yaml
           cp /tmp/my_main.dart lib/main.dart
           flutter pub get
       - name: Build APK

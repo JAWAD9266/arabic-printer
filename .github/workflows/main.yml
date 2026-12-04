@@ -24,6 +24,8 @@ jobs:
           cp /tmp/my_pubspec.yaml pubspec.yaml
           cp /tmp/my_main.dart lib/main.dart
           sed -i 's/flutter.minSdkVersion/24/g' android/app/build.gradle*
+          sed -i 's/flutter.compileSdkVersion/35/g' android/app/build.gradle*
+          sed -i 's/flutter.targetSdkVersion/35/g' android/app/build.gradle*
           flutter pub get
       - name: Build APK
         run: flutter build apk --release
@@ -32,3 +34,4 @@ jobs:
         with:
           name: Arabic-Printer-App
           path: build/app/outputs/flutter-apk/app-release.apk
+          

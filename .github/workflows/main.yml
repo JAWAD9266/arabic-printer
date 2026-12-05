@@ -20,12 +20,12 @@ jobs:
         run: |
           find . -maxdepth 3 -type f ! -name "*.yml" ! -name "*.yaml" ! -path "*/.*" -exec cp {} /tmp/my_main.dart \;
           cp pubspec.yaml /tmp/my_pubspec.yaml
+          sed -i 's/file_picker:.*/file_picker: any/g' /tmp/my_pubspec.yaml
+          sed -i 's/printing:.*/printing: any/g' /tmp/my_pubspec.yaml
+          sed -i 's/pdf:.*/pdf: any/g' /tmp/my_pubspec.yaml
           flutter create . --project-name arabic_printer
           cp /tmp/my_pubspec.yaml pubspec.yaml
           cp /tmp/my_main.dart lib/main.dart
-          echo "flutter.minSdkVersion=24" >> android/local.properties
-          echo "flutter.compileSdkVersion=36" >> android/local.properties
-          echo "flutter.targetSdkVersion=36" >> android/local.properties
           sed -i 's/flutter\.minSdkVersion/24/g' android/app/build.gradle*
           sed -i 's/flutter\.compileSdkVersion/36/g' android/app/build.gradle*
           sed -i 's/flutter\.targetSdkVersion/36/g' android/app/build.gradle*
